@@ -20,7 +20,6 @@ The plugin's own data folder, managed by Claude Code, holds one small file that 
 
 - The script requests the web pages you name, any page they redirect to, and those sites' `robots.txt`. It identifies itself as `aeo-skills`. Those sites see a normal web request, including your IP address.
 - When you ask for a citation check, Claude may search the web with your question, using the search tool in your Claude app.
-
 - If you ask it to use a Search Console or GA4 tool you already connected, Claude requests page-level counts through that tool. The plugin has no connection of its own and never signs in for you.
 
 What you type, and the script's results, are handled by Claude like the rest of your conversation, under your agreement with Anthropic.

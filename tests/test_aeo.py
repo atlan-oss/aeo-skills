@@ -20,7 +20,7 @@ GOOD = f"""<!doctype html><html><head><title>What Is a Data Contract? Definition
 <a href="https://one.example">1</a><a href="https://two.test">2</a><a href="https://three.invalid">3</a></main></body></html>"""
 BAD = GOOD.replace("<head>", '<head><meta name="robots" content="noindex, follow">').replace(
     "<p>A data contract is a written", "<p>In today's fast world, data matters.</p><p>A data contract is a written").replace("<p>Data contracts matter because", "<p>This is important because")
-PAGES = {"/good": GOOD, "/bad": BAD, "/app": "<html><head><title>App</title></head><body><div id=root></div><script src=a.js></script></body></html>"}
+PAGES = {"/short": "<html><head><title>Short</title></head><body><script src=a.js></script><h1>Short</h1><p>" + "A short page can be complete. " * 14 + "</p></body></html>", "/good": GOOD, "/bad": BAD, "/app": "<html><head><title>App</title></head><body><div id=root></div><script src=a.js></script></body></html>"}
 ROBOTS = {"text": "User-agent: *\nDisallow: /private\n"}
 
 
@@ -115,6 +115,17 @@ class Audit(Base):
     def test_empty_app_shell(self):
         s = self.states("/app")
         self.assertEqual(s["text_in_html"], "fix"); self.assertEqual(s["opening_direct"], "unknown")
+
+    def test_a_short_page_is_not_called_broken(self):
+        self.assertEqual(aeo.audit(self.url + "/short")["checks"]["text_in_html"]["state"], "unknown")
+
+    def test_bots_shows_the_rules_a_blocked_bot_follows(self):
+        ROBOTS["text"] = "User-agent: *\nDisallow: /private\n\nUser-agent: OAI-SearchBot\nDisallow: /"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            aeo.main(["bots", self.url + "/good"])
+        self.assertIn("OAI-SearchBot follows its own group:\n  Disallow: /", out.getvalue())
+        self.assertNotIn("/private", out.getvalue())
 
     def test_refusal_is_not_a_failure(self):
         s = self.states("/refused")

@@ -1,11 +1,11 @@
 ---
 name: get-cited-by-ai-search
-description: Rewrite a page so ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews can quote and cite it. Produces an answer-first opening, title, meta description, comparison table and FAQ, no invented facts. Use when the user wants to show up in AI answers, get cited by ChatGPT, rank in AI search, rewrite content for AEO or GEO, or optimize for AI Overviews.
+description: Rewrite a page or intro so ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews can quote and cite it. Writes an answer-first opening, title, meta description, table and FAQ, with no invented facts. Use when the user wants to show up in AI answers, get cited by ChatGPT, rank in AI search, rewrite content for AEO or GEO, or optimize for AI Overviews.
 ---
 
 # Get cited by AI search
 
-Rewrite the parts of a page an AI assistant is most likely to lift, without adding a single fact the user did not supply.
+Rewrite the parts of a page an AI assistant is most likely to quote, without adding a single fact the user did not supply.
 
 ## The core rule
 

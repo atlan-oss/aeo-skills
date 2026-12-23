@@ -23,7 +23,7 @@ Workflow: `run the check on a real page` → `explain each blocked bot` → `wri
 2. **Report search bots first**: OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot. A block here is the finding.
 3. **Report training bots as a choice.** Say what the current setting does. Do not call it an error.
 4. **Report user-request bots with care.** OpenAI and Perplexity say robots.txt may not apply when a person asks the assistant to open a page.
-5. **Write the smallest change** as a robots.txt block the user can paste. Keep every rule they already have.
+5. **Write the smallest change** as a robots.txt block the user can paste. The script prints the rules each blocked search bot follows now. Keep the ones for private folders.
 6. **Say what this cannot see.** A firewall or CDN can block a bot that robots.txt allows. Server or CDN logs settle that.
 7. **If the user asks about AI agents or "A2A",** run this same check, and say in one line that A2A (Agent2Agent) is a protocol AI agents use to talk to each other, not a crawler. This plugin does not test A2A.
 8. **Set the timing.** OpenAI and Perplexity say a change can take about 24 hours to take effect.

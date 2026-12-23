@@ -202,12 +202,15 @@ def parse_robots(text):
     return groups
 
 
+def rules_for(groups, bot):
+    """The group a bot follows, as (name, rules). A group that names the bot replaces the * group."""
+    who = bot.lower() if any(bot.lower() in a for a, _ in groups) else "*"
+    return who, [r for a, rs in groups if who in a for r in rs]
+
+
 def robots_allows(groups, bot, path):
     """Longest matching rule wins and allow wins a tie, as in RFC 9309."""
-    b = bot.lower()
-    mine = [r for a, rs in groups if b in a for r in rs]
-    if not any(b in a for a, _ in groups):
-        mine = [r for a, rs in groups if "*" in a for r in rs]
+    mine = rules_for(groups, bot)[1]
     best = (-1, True)
     for allow, pat in mine:
         end = pat.endswith("$")
@@ -240,6 +243,7 @@ def check_robots(url):
     for bot in {**SEARCH_BOTS, **OTHER_BOTS}:
         out["bots"][bot] = robots_allows(groups, bot, path)
     out["blocked_search"] = [b for b in SEARCH_BOTS if not out["bots"][b]]
+    out["rules"] = {b: rules_for(groups, b) for b in out["blocked_search"]}
     out["state"] = "fix" if out["blocked_search"] else "pass"
     return out
 
@@ -469,8 +473,9 @@ def audit(url, question=None):
     put("indexable", "fix" if d & {"noindex", "none"} else "pass")
     put("snippet_allowed", "fix" if d & {"nosnippet", "max-snippet:0", "none"} else "pass")
     put("canonical_self", "na" if not g["canonical"] else "pass" if norm(g["canonical"]) == norm(r["final_url"]) else "fix", g["canonical"] or "No canonical tag")
-    enough = g["words"] >= 150
-    put("text_in_html", "pass" if enough else "fix", f"{g['words']} words in the server's HTML")
+    n, enough = g["words"], g["words"] >= 150
+    empty = n < 50 and "<script" in r["text"].lower()  # short text alone is not a fault: the page may just be short
+    put("text_in_html", "pass" if enough else "fix" if empty else "unknown", f"{n} words in the server's HTML" + ("" if enough or empty else ". Compare with what a browser shows: if the browser shows much more, JavaScript adds the rest"))
     if question:
         have = {stem(w) for w in words(g["title"] + " " + " ".join(g["h1s"]))}
         want = [w for w in words(question) if w.lower() not in STOP]
@@ -1158,6 +1163,9 @@ def main(argv=None):
                 print(r["note"])
             for b, ok in r["bots"].items():
                 print(f"{'ALLOWED' if ok else 'BLOCKED'}  {b}: {({**SEARCH_BOTS, **OTHER_BOTS})[b]}" + ("" if b in SEARCH_BOTS else " (separate from search)"))
+            for b, (who, rules) in r.get("rules", {}).items():
+                own = "its own group" if who != "*" else "the * group, because no group names it"
+                print(f"\n{b} follows {own}:" + "".join(f"\n  {'Allow' if ok else 'Disallow'}: {p[:120]}" for ok, p in rules[:12]) + (f"\n  and {len(rules) - 12} more rules" if len(rules) > 12 else ""))
     elif a.cmd == "quote":
         ok = quote_on_page(a.url, a.text)
         print("FOUND" if ok else "NOT FOUND: do not present this as a quote")
