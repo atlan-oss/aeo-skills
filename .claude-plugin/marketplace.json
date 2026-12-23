@@ -1,0 +1,19 @@
+{
+  "name": "aeo-skills",
+  "owner": {
+    "name": "Atlan",
+    "url": "https://atlan.com"
+  },
+  "metadata": {
+    "description": "AI search optimization for your website: AEO audits, AI crawler checks, answer-first rewrites, AI citation tracking, and daily and weekly AI visibility reports. See why ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews may not cite your page, then get the fix written for you. 7 skills for answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key or account needed.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "aeo-skills",
+      "source": "./",
+      "description": "AI search optimization for your website: AEO audits, AI crawler checks, answer-first rewrites, AI citation tracking, and daily and weekly AI visibility reports. See why ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews may not cite your page, then get the fix written for you. 7 skills for answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key or account needed.",
+      "strict": false
+    }
+  ]
+}

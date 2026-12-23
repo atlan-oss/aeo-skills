@@ -1,0 +1,39 @@
+{
+  "name": "aeo-skills",
+  "displayName": "AEO Skills: AI Search Optimization and Citations",
+  "version": "0.1.0",
+  "description": "AI search optimization for your website: AEO audits, AI crawler checks, answer-first rewrites, AI citation tracking, and daily and weekly AI visibility reports. See why ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews may not cite your page, then get the fix written for you. 7 skills for answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key or account needed.",
+  "author": {
+    "name": "Atlan",
+    "url": "https://atlan.com"
+  },
+  "homepage": "https://github.com/atlan-oss/aeo-skills#readme",
+  "repository": "https://github.com/atlan-oss/aeo-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "aeo",
+    "answer-engine-optimization",
+    "geo",
+    "generative-engine-optimization",
+    "ai-search-optimization",
+    "ai-visibility",
+    "ai-citations",
+    "ai-seo",
+    "seo",
+    "seo-audit",
+    "chatgpt",
+    "perplexity",
+    "claude",
+    "gemini",
+    "ai-overviews",
+    "brand-mentions",
+    "robots-txt",
+    "ai-crawlers",
+    "llms-txt",
+    "content-optimization"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/atlan-oss/aeo-skills/issues",
+  "privacyPolicyUrl": "https://github.com/atlan-oss/aeo-skills/blob/main/PRIVACY.md",
+  "documentationUrl": "https://github.com/atlan-oss/aeo-skills#readme"
+}
