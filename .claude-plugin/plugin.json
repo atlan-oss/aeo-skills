@@ -2,7 +2,7 @@
   "name": "aeo-skills",
   "displayName": "AEO Skills: AI Search Optimization and Citations",
   "version": "0.1.0",
-  "description": "AI search optimization for your website: AEO audits, AI crawler checks, answer-first rewrites, AI citation tracking, and daily and weekly AI visibility reports. See why ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews may not cite your page, then get the fix written for you. 7 skills for answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key or account needed.",
+  "description": "AI search optimization for your website. Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your pages, and get the exact changes to make. Includes an AEO audit, a robots.txt check for AI crawlers, page rewrites, tracking for AI citations and brand mentions, and daily and weekly AI visibility reports. Covers answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key needed.",
   "author": {
     "name": "Atlan",
     "url": "https://atlan.com"
@@ -20,7 +20,6 @@
     "ai-citations",
     "ai-seo",
     "seo",
-    "seo-audit",
     "chatgpt",
     "perplexity",
     "claude",

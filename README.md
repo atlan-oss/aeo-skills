@@ -2,124 +2,131 @@
 
 # AEO Skills: AI search optimization and citations
 
-**Find out why ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews may not cite your page, and get the fix written for you.**
+**Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your page, and get the exact changes to make.**
 
-Seven Claude skills for answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. Audit a page, check AI crawlers, rewrite the opening, track AI citations, and get a short AI visibility report every day. No API key, no account, nothing to install beyond the plugin.
+Answer engine optimization (AEO) means making a page easy for AI search to find, read and quote. You may also know it as generative engine optimization (GEO) or AI SEO.
 
-## Try it first
+AEO Skills is a Claude plugin with seven skills. It checks a page, rewrites its weakest part and tracks whether AI answers cite you. You can start with one public web page.
 
-Paste one of these. No setup needed.
+You don't need an API key or another account. The automatic checks need Python 3.9 or later. Without it, Claude reads the page itself and tells you what it couldn't check.
 
-- `Run an AEO audit on https://your-site.com/guide`
-- `Is my robots.txt blocking ChatGPT search? https://your-site.com`
-- `Rewrite this intro so it can get cited by AI search: [paste]`
+## What's inside
 
-### What you get back
+Ask a question, and Claude usually picks the skill that fits. In Claude Code, you can also choose one yourself, for example `/aeo-skills:aeo-audit`.
 
-A shortened example, for a made-up page about heat pumps:
+### Check and fix a page
 
-> **Verdict:** AI search can reach, index and read this page, and it answers the question in its first sentence. What holds it back is proof.
+- **`aeo-audit`** checks one page and gives you the top three fixes.
+  Try: "Is this page AEO-ready?"
+- **`ai-crawler-check`** shows which AI crawlers your robots.txt allows or blocks.
+  Try: "Are my pages visible to AI crawlers?"
+- **`get-cited-by-ai-search`** rewrites a page so AI search can quote it.
+  Try: "Rewrite this intro for AI Overviews."
+
+### Track your progress
+
+- **`ai-visibility-setup`** saves the pages and questions you want to watch.
+  Try: "Watch these pages every day."
+- **`ai-citation-tracker`** records whether AI answers cite your site or name your brand.
+  Try: "Are my pages getting cited in AI search?"
+- **`daily-ai-visibility-report`** shows what changed and gives you one fix for today.
+  Try: "Run my AI visibility report."
+- **`weekly-ai-visibility-report`** shows who gets cited and whether your fixes helped.
+  Try: "Did my AEO changes work?"
+
+## See an example
+
+This is a shortened audit of a made-up page about heat pumps:
+
+> **Verdict:** AI search can reach and read this page, and the first sentence answers the question. Its claims need proof.
 >
-> | Gate | Result | Evidence |
+> | Check | Result | Evidence |
 > |---|---|---|
-> | Access | Pass | Page loads. robots.txt lets the AI search bots in |
-> | Indexing | Pass | Indexable, snippets allowed |
+> | Access | Pass | The page loads, and robots.txt allows AI search crawlers |
+> | Indexing | Pass | The page can be indexed and quoted |
 > | Readable text | Pass | 1,900 words in the HTML |
 > | Answer | Fix | The comparison section opens with "This is where most people get stuck" |
-> | Proof | Fix | A savings figure of 30% has no source beside it |
+> | Proof | Fix | A 30% savings figure has no source beside it |
 >
-> **Fix 1.** Name both things in the first sentence: "A heat pump moves heat into a home, while a gas boiler burns fuel to make it."
+> **Fix 1:** Open the comparison with "A heat pump moves heat into a home, while a gas boiler burns fuel to make it."
 
-## Install
+## Install the plugin
 
-**Claude chat and Cowork:** search for `AEO Skills` in Claude's plugin directory.
-
-**Claude Code:**
+**In Claude Code,** run these commands one at a time:
 
 ```
 /plugin marketplace add atlan-oss/aeo-skills
 /plugin install aeo-skills@aeo-skills
 ```
 
-## What you can ask
+**In the Claude app or Cowork:**
 
-| You ask | Skill | What it stops |
-|---|---|---|
-| "Is this page AEO-ready?" or "How do I fix AEO for my page?" | `aeo-audit` | Rewriting a page that a search bot cannot even open |
-| "Are my pages visible to AI crawlers?" | `ai-crawler-check` | Leaving AI search by accident when you only meant to refuse training |
-| "Rewrite this so AI Overviews can quote it" | `get-cited-by-ai-search` | Warm-up openings, and invented statistics |
-| "Are my pages getting cited in AI search?" | `ai-citation-tracker` | Reading a trend into one answer |
-| "Watch these pages every day" | `ai-visibility-setup` | Recurring jobs you never agreed to |
-| "Run my AI visibility report" | `daily-ai-visibility-report` | A long list of issues with no first step |
-| "Did our AEO changes work?" | `weekly-ai-visibility-report` | Crediting a fix for a rise that happened everywhere |
+1. Open **Customize**, then **Plugins**.
+2. Choose **Add**, then **Add marketplace**.
+3. Enter `atlan-oss/aeo-skills` and install **AEO Skills**.
 
-## Your five-minute daily loop
+Then ask: "Run an AEO audit on https://your-site.com/guide"
 
-1. **Set up once.** Say `Set up AI visibility monitoring for my site`. Pick 3 to 5 pages and a question for each.
-2. **Each day,** see what changed, get one finished fix, and check up to three questions in AI search.
-3. **Each week,** see who gets cited, by which assistant, and what your fixes did.
-4. **After 28 days,** every fix you logged comes back for a before-and-after review.
+## Track your pages
 
-You choose how it reaches you. **All three are off until you say yes:**
+1. Say "Set up AI visibility monitoring for my site". Choose three to five pages and a question for each.
+2. Each day, see what changed, get one fix and check up to three questions in AI search.
+3. Each week, see who gets cited and by which assistant.
+4. When a fix goes live, tell Claude. After 28 days, the plugin compares results before and after.
 
-| Option | What happens |
-|---|---|
-| Reminder | One line a day when Claude Code opens |
-| Automatic check | Your watched pages are checked in the background in the first session of the day |
-| Daily schedule | Claude makes a scheduled task on your computer, at a time you choose |
+You can run reports whenever you like, or turn on any of these. All three are off until you say yes:
 
-To stop: `Turn off my AI visibility reminders`.
+- **Reminder:** one line a day when you open Claude Code.
+- **Automatic check:** checks your pages in the background in your first Claude Code session of the day.
+- **Daily schedule:** runs the full report at a time you choose. Your computer must be awake with the Claude desktop app open.
 
-## Optional: add Search Console or GA4
+To stop the first two, say "Turn off my AI visibility reminders and checks". Pause a schedule in the app where you created it.
 
-Everything above works with no data connection. If you have Google Search Console or Google Analytics 4, the reports get sharper:
+## Add Search Console or GA4 data
 
-| You have | What it adds |
-|---|---|
-| Nothing | Audits, crawler checks, rewrites, citation tracking, daily and weekly reports |
-| An exported file | Pages people already see come first. The weekly report shows impressions and clicks in Google's AI Overviews and AI Mode, and visits from AI assistants. With both Search Console reports, it also lists pages seen often in search but less in Google AI |
-| A Search Console or GA4 tool already connected to Claude | The same, refreshed when you run a report |
+This is optional. With it, the reports put the pages people already see first.
 
-Try: `Add this Search Console export to my AI visibility report`. The plugin never connects an account for you.
+- **Google Search Console** shows how often your pages appear in Google Search, AI Overviews and AI Mode.
+- **Google Analytics 4 (GA4)** shows visits from AI assistants.
 
-## What it checks
+Export a report and give Claude the file. If you already have a Search Console or GA4 tool connected to Claude, it can use that. The plugin never connects an account for you.
 
-Up to 20 script checks in five steps: access, indexing, readable text, answer and proof. Each is labelled:
+## Know what it checks
 
-- **Official:** backed by OpenAI, Anthropic, Perplexity or Google documentation. The [AI bot list](skills/ai-crawler-check/references/ai-bots.md) links every source.
-- **Practice:** learned from testing real pages. No AI company publishes these as ranking rules.
+The script runs up to 20 checks on whether AI search can reach, index, read, quote and trust a page. Each one is labelled:
 
-Claude then judges what a script cannot, and backs each point with an exact quote from your page.
+- **Official:** based on documentation from OpenAI, Anthropic, Perplexity or Google.
+- **Practice:** based on testing real pages. No AI company publishes these as ranking rules.
 
-## What it cannot do
+See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-bots.md).
 
-- Promise a citation. AI answers change from run to run.
-- See inside ChatGPT, Gemini or Perplexity. You paste those answers in, and it logs them.
-- See firewall rules. Your server or CDN logs show whether a bot was refused.
-- Run its script in a chat with no code access. The audit and rewrite skills still work there by reading the page, and they say what they could not check.
+## Know the limits
 
-## Hooks
-
-| When | What it does |
-|---|---|
-| First session after install | Shows one line with an example. Once |
-| New session | Shows the daily reminder or runs the automatic check, only if you turned it on |
-| Claude edits `robots.txt` or an HTML file | Warns you if the file blocks an AI search bot or has a `noindex` tag. Reads the file on your computer only |
-| A skill loads | Holds the code for anonymous usage counts. Inactive: this version sends nothing |
+- It can't promise a citation. AI answers change from one run to the next.
+- It can't open ChatGPT, Gemini or Perplexity for you. You paste in their answers, and it records them.
+- It can't see your firewall. Your server logs show whether an AI crawler was refused.
 
 ## Privacy
 
-Your watchlist, answers and reports stay in `aeo-skills-data` in your home folder. If you import Search Console or GA4 numbers, they stay in that folder too. The script requests only the pages you name, the pages they redirect to, and those sites' `robots.txt`. Read the full [privacy note](PRIVACY.md).
+Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan. What you type and the results Claude reads are handled by Claude, like any other conversation.
 
-## Troubleshooting
+The plugin also uses hooks, which are small actions that run on their own in Claude Code:
 
-- **"Could not open the page".** The site may be down or refusing automated requests. Paste the page text instead.
-- **The site answered 403.** The site refused this checker. That does not show what AI search bots get.
-- **No daily line appears.** Say `Show my AI visibility settings`. Reminders show once a day, in a new session.
-- **The script does not run.** It needs Python 3.9 or later. Check with `python3 --version`.
-- **Start again.** Delete the `aeo-skills-data` folder.
+- The first time you use it, it shows a one-line welcome.
+- In a new session, it runs the reminder or automatic check if you turned it on.
+- When Claude edits a robots.txt or HTML file, it warns you if the change blocks AI search.
+- When a skill loads, a usage counter runs, but it's inactive and sends nothing.
 
-Something else? [Open an issue](https://github.com/atlan-oss/aeo-skills/issues).
+Read the full [privacy note](PRIVACY.md).
+
+## Fix common problems
+
+- **The page won't open:** paste the page text instead.
+- **The site returns a 403 error:** the site refused this checker. That doesn't mean it refuses AI crawlers.
+- **The script doesn't run:** check that `python3 --version` shows 3.9 or later.
+- **You want to start again:** delete the `aeo-skills-data` folder. This also deletes your reports.
+
+For anything else, [open an issue](https://github.com/atlan-oss/aeo-skills/issues).
 
 ## License
 
