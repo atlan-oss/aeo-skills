@@ -1,4 +1,4 @@
-<p align="center"><img src=".claude-plugin/icon.png" alt="AEO Skills icon: a speech bubble with a quotation mark" width="96"></p>
+![AEO Skills icon: a speech bubble with a quotation mark](assets/icon-small.png)
 
 # AEO Skills: AI search optimization and citations
 
@@ -8,7 +8,7 @@ Answer engine optimization (AEO) means making a page easy for AI search to find,
 
 AEO Skills is a Claude plugin with seven skills. It checks a page, rewrites its weakest part and tracks whether AI answers cite you. You can start with one public web page.
 
-You don't need an API key or another account. The automatic checks need Python 3.9 or later. Without it, Claude reads the page itself and tells you what it couldn't check.
+You don't need an API key or another account. Tracking and reports need Python 3.9 or later. Without it, you can still audit or rewrite a page: Claude reads the page itself and tells you what it couldn't check.
 
 ## What's inside
 
@@ -69,6 +69,8 @@ Then ask: "Run an AEO audit on https://your-site.com/guide"
 
 ## Track your pages
 
+Tracking is built for Claude on your computer, because your pages and reports are saved there. It hasn't been tested in regular Claude chat.
+
 1. Say "Set up AI visibility monitoring for my site". Choose three to five pages and a question for each.
 2. Each day, see what changed, get one fix and check up to three questions in AI search.
 3. Each week, see who gets cited and by which assistant.
@@ -89,7 +91,7 @@ This is optional. With it, the reports put the pages people already see first.
 - **Google Search Console** shows how often your pages appear in Google Search, AI Overviews and AI Mode.
 - **Google Analytics 4 (GA4)** shows visits from AI assistants.
 
-Export a report and give Claude the file. If you already have a Search Console or GA4 tool connected to Claude, it can use that. The plugin never connects an account for you.
+Export a report, give Claude the file and say "Add this Search Console export to my AI visibility report". If you already have a Search Console or GA4 tool connected to Claude, it can use that. The plugin never connects an account for you.
 
 ## Know what it checks
 
@@ -108,7 +110,11 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 
 ## Privacy
 
-Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan. What you type and the results Claude reads are handled by Claude, like any other conversation.
+Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan.
+
+The script requests only the pages you name, any page they redirect to, and those sites' robots.txt files. For a citation check, Claude may also search the web with your question.
+
+What you type and the results Claude reads are handled by Claude, like any other conversation.
 
 The plugin also uses hooks, which are small actions that run on their own in Claude Code:
 

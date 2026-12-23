@@ -12,6 +12,8 @@ Everything in this plugin works without this. The data adds two things: fixes on
 
 If the user can give only one, ask for `ai-search`. With `ai-search` and `search` for the same dates, the weekly report also lists pages seen often in search but less in Google AI.
 
+`aeo.py` below is short for the full `python3 ".../scripts/aeo.py"` command in the skill that sent you here. Write it out in full each time, and do not put it in a shell variable.
+
 ## Path 1: a file the user exports
 
 1. Ask for the Search Console export. Give the zip to the script as it is: it finds the page table and the dates by itself. For any other CSV, also ask for the start and end dates.

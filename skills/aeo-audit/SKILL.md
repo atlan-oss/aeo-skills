@@ -27,7 +27,7 @@ Workflow: `get the page and its question` → `run the script` → `judge answer
    - Pick the two sections most likely to be quoted. Does each make sense alone?
    - Do the main claims name a source, a number with a date, or first-hand evidence?
    - What is here that other pages on the topic would not have?
-5. **Check every quote** before showing it: `aeo.py quote "<url>" "<exact words>"`. Drop any quote that is not found.
+5. **Check every quote** before showing it: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/aeo.py" quote "<url>" "<exact words>"`. Drop any quote that is not found.
 6. **Pick the top 3 fixes** in gate order. Give each one its evidence, the exact change, and its basis: *official* (vendor documentation) or *AEO practice* (works in testing, but no AI company publishes it as a rule).
 7. **Rewrite the weakest passage**, using only facts already on the page. Write `[add source]` where proof is missing.
 8. **Offer one next step.** With no watchlist: "Want me to check this page every day and tell you when something changes?" That is `ai-visibility-setup`. If a watchlist exists, offer to add the page.

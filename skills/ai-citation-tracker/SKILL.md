@@ -15,7 +15,7 @@ Workflow: `pick the questions` → `collect answers` → `log each one` → `rea
 
 ## Mechanics
 
-1. **Get the questions.** Run `aeo.py status`. If there is no watchlist, use `ai-visibility-setup` for the domain, brand and up to 5 questions.
+1. **Get the questions.** Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/aeo.py" status`. If there is no watchlist, use `ai-visibility-setup` for the domain, brand and up to 5 questions.
 2. **Use unbranded buyer questions** ("best tools for X") as well as branded ones ("what does X do"). Report the two groups apart: a brand is almost always named when the question names it.
 3. **Collect Claude's answer without leading it.** Search the web with the question word for word, with no brand added. If you can start a subagent, give it only the question. Log it as `claude`, and say that a session which knows the brand is not a neutral reader.
 4. **Collect other assistants from the user.** Ask them to paste the question into ChatGPT, Perplexity or Gemini with search on, in a new chat, then paste back the answer and its source links. Never log an answer you did not receive.
