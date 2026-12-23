@@ -1,6 +1,6 @@
 ---
 name: weekly-ai-visibility-report
-description: Weekly AI visibility report on AI citations and brand mentions by assistant, competitor sites cited instead, and whether past fixes worked. Use when the user asks for a weekly AEO report, AI search performance, a GEO report for a client, AI share of voice, or "did my AEO changes work".
+description: Weekly AI visibility report on AI citations and brand mentions by assistant, competitor sites cited instead, and whether past fixes worked. Use when the user asks for a weekly AEO report, sharing a report with a team or client, AI share of voice, or "did my AEO changes work".
 ---
 
 # Weekly AI visibility report
@@ -23,7 +23,8 @@ Workflow: `run the report` → `check there is enough data` → `say what moved`
 6. **Review past fixes.** The script compares 28 days before and after, next to questions with no fix. Repeat its verdict, including "too early".
 7. **Read search and AI traffic,** if the report has it. Compare only periods the script compared. Google AI impressions show reach in AI Overviews and AI Mode, not citations in ChatGPT or Claude. For "Seen in search, less in Google AI", pick one article or product page, search its main question in Google, and say whether an AI answer appears and who it cites. Run `aeo-audit` on the page only if one does. Rules: `../ai-visibility-setup/references/search-data.md`.
 8. **Choose one focus for next week**: a question, a page and a change. If a fix has shown nothing after its review, rewrite the title and first paragraph next.
-9. **Link the HTML report.** For a manager or client, write a five-line summary on top: result, what we did, what we learned, next step, what we cannot see.
+9. **Link the HTML report.**
+10. **Share it when asked.** If the output ends with a share offer, put it last, in its own words. The script shows it once, so never add your own. When the user picks an option, or asks to share a report at any time, follow `references/share.md`.
 
 ## Verify
 
@@ -35,6 +36,7 @@ Workflow: `run the report` → `check there is enough data` → `say what moved`
 ## Do not
 
 - Merge cited and named into one score
+- Publish, save or send a report before the user picks where it goes
 - Compare weeks that used different questions or assistants without saying so
 - Hide a flat or falling week
 - Add Google AI impressions to search impressions

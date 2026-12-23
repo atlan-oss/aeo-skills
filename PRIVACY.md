@@ -22,6 +22,14 @@ The plugin's own data folder, managed by Claude Code, holds one small file that 
 - When you ask for a citation check, Claude may search the web with your question, using the search tool in your Claude app.
 - If you ask it to use a Search Console or GA4 tool you already connected, Claude requests page-level counts through that tool. The plugin has no connection of its own and never signs in for you.
 
+## If you share a report
+
+A report leaves your computer only after you pick where it goes. It names your site, watched pages and the domains AI answers cited. Search Console and GA4 numbers are left out unless you say yes.
+
+- **As a page:** Claude creates it in your Claude account, private until you share it.
+- **In Atlan Trident:** Claude saves the text in the workspace you choose, through a connection you already have. Atlan makes both Trident and this plugin. Trident's own terms and privacy policy apply there.
+- **As a summary:** you get text to paste.
+
 What you type, and the script's results, are handled by Claude like the rest of your conversation, under your agreement with Anthropic.
 
 ## What the hooks read

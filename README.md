@@ -31,7 +31,7 @@ Ask a question, and Claude usually picks the skill that fits. In Claude Code, yo
   Try: "Are my pages getting cited in AI search?"
 - **`daily-ai-visibility-report`** shows what changed and gives you one fix for today.
   Try: "Run my AI visibility report."
-- **`weekly-ai-visibility-report`** shows who gets cited and whether your fixes helped.
+- **`weekly-ai-visibility-report`** shows who gets cited and whether your fixes helped, and makes a version you can share.
   Try: "Did my AEO changes work?"
 
 ## See an example
@@ -73,7 +73,7 @@ Tracking is built for Claude on your computer, because your pages and reports ar
 
 1. Say "Set up AI visibility monitoring for my site". Choose three to five pages and a question for each.
 2. Each day, see what changed, get one fix and check up to three questions in AI search.
-3. Each week, see who gets cited and by which assistant.
+3. Each week, see who gets cited and by which assistant. Share the report as a page, save it to a team workspace or get a short summary to paste.
 4. When a fix goes live, tell Claude. After 28 days, the plugin compares results before and after.
 
 You can run reports whenever you like, or turn on any of these. All three are off until you say yes:
@@ -113,6 +113,8 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan.
 
 The script requests only the pages you name, any page they redirect to, and those sites' robots.txt files. For a citation check, Claude may also search the web with your question.
+
+A report leaves your computer only when you choose to share it. Search Console and GA4 numbers stay out unless you say yes. One of the sharing options is Atlan Trident, a shared workspace made by Atlan, which also makes this plugin. It needs its own account, and everything else works without it.
 
 What you type and the results Claude reads are handled by Claude, like any other conversation.
 

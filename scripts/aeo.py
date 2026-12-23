@@ -964,7 +964,7 @@ def weekly():
         sec = []
         surf = sorted({a["surface"] for a in now + before})
         if surf:
-            sec.append(("By assistant", [f"{x}: cited {show(rate([a for a in now if a['surface'] == x], 'cited'))} this week, {show(rate([a for a in before if a['surface'] == x], 'cited'))} in the 4 weeks before" for x in surf]))
+            sec.append(("By assistant", [f"{NAMES.get(x, x)}: cited {show(rate([a for a in now if a['surface'] == x], 'cited'))} this week, {show(rate([a for a in before if a['surface'] == x], 'cited'))} in the 4 weeks before" for x in surf]))
         dom = {}
         for a in now + before:
             for h in set(a.get("sources", [])):
@@ -982,7 +982,7 @@ def weekly():
         if more:
             sec.append(("Pages worth adding to your watchlist", more))
         fx = s.get("fixes", [])
-        sec.append(("Did your fixes work?", [f"{f['date']}, {f['check'].replace('_', ' ')} on {f['url']}. {review(s, f)}" for f in fx[-10:]] or ["No fixes logged yet. Log one after you publish it."]))
+        sec.append(("Did your fixes work?", [f"{f['date']}, {f['url']}: {(f.get('note') or f['check'].replace('_', ' '))[:140].rstrip('. ')}. {review(s, f)}" for f in fx[-10:]] or ["No fixes logged yet. Log one after you publish it."]))
         for f in fx:
             if (t - dt.date.fromisoformat(f["date"])).days >= REVIEW_DAYS:
                 f["reviewed"] = True
@@ -996,8 +996,80 @@ def weekly():
                  "Only answers you logged are counted. An answer with no visible sources is left out of the cited rate."] + data_notes(data) + (
             ["A low Google AI share is a place to look, not proof of a problem. Google may show fewer AI answers for those searches."] if gaps else [])
         s["last_weekly"] = t.isoformat()
+        first = bool(now) and not s.get("share_offered")
+        if first:
+            s["share_offered"] = t.isoformat()
         save(s)
-        return report(f"Weekly AI visibility report, {t.isoformat()}", head, sec, table, notes, f"weekly-{t.isoformat()}")
+        own = data_notes(data) + (notes[-1:] if gaps else [])
+        write(home() / "reports" / f"weekly-{t.isoformat()}.json", json.dumps({
+            "date": t.isoformat(), "domain": s["domain"], "head": head, "cited": rate(now, "cited"), "named": rate(now, "mentioned"), "pages": max(len(table) - 1, 0),
+            "sections": [[h, rows] for h, rows in sec if h not in SEARCH_SECTIONS], "search": [[h, rows] for h, rows in sec if h in SEARCH_SECTIONS],
+            "table": table, "notes": [n for n in notes if n not in own], "search_notes": own}, indent=2, ensure_ascii=False))
+        return report(f"Weekly AI visibility report, {t.isoformat()}", head, sec, table, notes, f"weekly-{t.isoformat()}") + (SHARE_OFFER if first else "")
+
+
+NAMES = {"chatgpt": "ChatGPT", "claude": "Claude", "perplexity": "Perplexity", "gemini": "Gemini", "copilot": "Copilot", "google-ai-overviews": "Google AI Overviews", "ai-overviews": "Google AI Overviews", "ai-mode": "Google AI Mode"}
+SEARCH_SECTIONS = ("Search and AI traffic", "Seen in search, less in Google AI", "Pages worth adding to your watchlist")
+FOR_OTHERS = {"Sites cited instead of or beside you, last 5 weeks": "Other sites AI answers cited, last 5 weeks", "Did your fixes work?": "Did the fixes work?",
+              "Pages worth adding to your watchlist": "Pages worth watching next"}
+SHARE_OFFER = """
+
+SHARE OFFER, SHOWN ONCE. Ask the user this at the end, in these words:
+Want to share this with your team? I can:
+1. Make a page you can send as a link
+2. Save it to a shared workspace in Atlan Trident, so your team can look back at every week's report (needs an account)
+3. Write a short summary for Slack or email"""
+
+
+def share(next_step="", search=False, credit=True):
+    """A copy of the latest weekly report made for other people. Search numbers stay out unless asked for."""
+    need()
+    files = sorted((home() / "reports").glob("weekly-*.json"))
+    if not files:
+        raise Problem("There is no weekly report to share yet. Run: weekly")
+    raw = files[-1].read_text("utf-8")
+    w = json.loads(raw)
+    site_url = re.compile(rf"https?://(www\.)?{re.escape(w['domain'])}(?=/)")  # /guide is easier to read than the full address
+    w = json.loads(site_url.sub("", raw).replace("Only answers you logged are counted.", "Only logged answers are counted."))
+    d = dt.date.fromisoformat(w["date"])
+    when = f"{d.day} {d:%B %Y}"
+    esc = lambda x: html.escape(str(x))
+    title = f"AI visibility: {w['domain']}"
+    secs = w["sections"] + (w["search"] if search else [])
+    notes = w["notes"] + (w["search_notes"] if search else [])
+    tile = lambda pair, text: f"<div><b>{pair[0]} of {pair[1]}</b>{text}</div>" if pair[1] else ""
+    tiles = tile(w["cited"], "answers cited the site") + tile(w["named"], "answers named the brand") + f"<div><b>{w['pages']}</b>page{'s' * (w['pages'] != 1)} checked</div>"
+    md, body = [f"# {title}", "", f"Week ending {when}", "", w["head"], ""], []
+    if next_step:
+        md += ["## Next step", "", next_step, ""]
+        body.append(f"<section class=next><h2>Next step</h2><p>{esc(next_step)}</p></section>")
+    for h, rows in secs:
+        h = FOR_OTHERS.get(h, h)
+        md += [f"## {h}", ""] + [f"- {x}" for x in rows] + [""]
+        body.append(f"<section{' class=all' if h == 'Did the fixes work?' else ''}><h2>{esc(h)}</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in rows) + "</ul></section>")
+    if w["table"]:
+        head, *rows = w["table"]
+        md += ["## Page checks passed", "", "| " + " | ".join(head) + " |", "|" + " --- |" * len(head)] + ["| " + " | ".join(c.replace("|", "%7C") for c in x) + " |" for x in rows] + [""]
+        body.append("<section class=all><h2>Page checks passed</h2><table><tr>" + "".join(f"<th>{esc(c)}</th>" for c in head) + "</tr>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in x) + "</tr>" for x in rows) + "</table></section>")
+    md += ["## How to read this", ""] + [f"- {n}" for n in notes]
+    body.append("<section class='all small'><h2>How to read this</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul></section>")
+    link = "https://github.com/atlan-oss/aeo-skills"
+    foot = f"<footer>Made with <a href='{link}'>AEO Skills</a></footer>" if credit else ""
+    md += ["", f"Made with [AEO Skills]({link})"] if credit else []
+    css = (":root{color-scheme:light dark;--b:light-dark(#fff,#0d1416);--t:light-dark(#14161a,#e9eeee);--m:light-dark(#566064,#a5b1b3);--l:light-dark(#d9dfdf,#29363a);--a:#0b5d63}"
+           ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--b);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}"
+           "header{background:var(--a);color:#fff;padding:48px 0 40px}header>div,main,footer{max-width:960px;margin:0 auto;padding-inline:20px}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}h2{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0}"
+           ".tiles{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:32px}.tiles b{display:block;font-size:34px;line-height:1.15}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;padding-block:40px}"
+           ".all,.next{grid-column:1/-1}.next{border-top:3px solid var(--a);padding-top:14px;font-size:18px}ul{margin:0;padding-left:20px}li{margin:5px 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--l)}"
+           "td+td,th+th{white-space:nowrap}.small,footer{color:var(--m);font-size:14px}footer{padding-block:0 40px}a{color:inherit}")
+    page = (f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)}</title>"
+            f"<meta name='claude:search' content='A weekly report on whether AI search answers cite a website and name its brand, with page checks and past fixes.'><style>{css}</style></head>"
+            f"<body><header><div><h1>{esc(title)}</h1><p>Week ending {when}</p><div class=tiles>{tiles}</div></div></header><main>{''.join(body)}</main>{foot}</body></html>")
+    d = home() / "reports"
+    write(d / f"share-{w['date']}.html", page)
+    write(d / f"share-{w['date']}.md", "\n".join(md) + "\n")
+    left = "" if search or not w["search"] else "\nLeft out: Search Console and GA4 numbers. Add --with-search-data only if the user says yes."
+    return f"Page: {d / ('share-' + w['date'] + '.html')}\nText: {d / ('share-' + w['date'] + '.md')}{left}\n\n" + "\n".join(md)
 
 
 def report(title, head, sections, table, notes, name):
@@ -1134,6 +1206,7 @@ def main(argv=None):
     cmd("daily", "run the daily report")
     cmd("show", "show today's daily report without checking again")
     cmd("weekly", "run the weekly report")
+    cmd("share", "make a copy of the weekly report for other people", ("--next", {"default": ""}), ("--with-search-data", {"action": "store_true"}), ("--no-credit", {"action": "store_true"}))
     cmd("log-answer", "record one AI answer", ("--question", {"required": True}), ("--surface", {"required": True}),
         ("--answer-file", {"required": True}), ("--sources-file", {}))
     cmd("log-fix", "record a published fix", ("--page", {"required": True}), ("--check", {"required": True}), ("--question", {}), ("--note", {"default": ""}))
@@ -1176,6 +1249,8 @@ def main(argv=None):
         print(show_today() + offer_data())
     elif a.cmd == "weekly":
         print(weekly())
+    elif a.cmd == "share":
+        print(share(a.next, a.with_search_data, not a.no_credit))
     elif a.cmd == "status":
         s = need()
         keep = {k: s.get(k) for k in ("domain", "brand", "reminders", "auto_check", "pages", "questions", "last_daily", "last_weekly")}

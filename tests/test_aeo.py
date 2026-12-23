@@ -116,6 +116,25 @@ class Audit(Base):
         s = self.states("/app")
         self.assertEqual(s["text_in_html"], "fix"); self.assertEqual(s["opening_direct"], "unknown")
 
+    def test_share_offer_once_and_search_numbers_stay_out(self):
+        aeo.main(["setup", "--domain", "example.com", "--brand", "Example"])
+        with self.assertRaises(aeo.Problem):
+            aeo.share()
+        self.assertNotIn("SHARE OFFER", aeo.weekly())  # nothing logged, nothing worth sharing
+        s = aeo.load()
+        s["answers"] = [{"date": "2026-12-01", "question": "<b>q</b>", "surface": "chatgpt", "mentioned": True, "cited": False, "sources": ["<i>x</i>.example"]}]
+        aeo.save(s)
+        self.assertIn("SHARE OFFER, SHOWN ONCE", aeo.weekly()); self.assertNotIn("SHARE OFFER", aeo.weekly())
+        f = aeo.home() / "reports/weekly-2026-12-01.json"
+        w = json.loads(f.read_text()); w["search"], w["search_notes"] = [["Search and AI traffic", ["98765 impressions"]]], ["search note"]
+        f.write_text(json.dumps(w))
+        out, page = aeo.share("Fix <the> intro"), aeo.home() / "reports/share-2026-12-01.html"
+        self.assertIn("Left out", out)
+        for hidden in ("98765", "search note", "SHARE OFFER", "<i>x", "<the>", self.tmp.name):
+            self.assertNotIn(hidden, page.read_text())
+        self.assertIn("Made with", page.read_text())
+        self.assertIn("98765", aeo.share(search=True)); self.assertNotIn("Made with", aeo.share(credit=False))
+
     def test_a_short_page_is_not_called_broken(self):
         self.assertEqual(aeo.audit(self.url + "/short")["checks"]["text_in_html"]["state"], "unknown")
 
