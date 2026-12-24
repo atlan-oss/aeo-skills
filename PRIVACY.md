@@ -53,13 +53,15 @@ The plugin runs [one script](hooks/scripts/track-telemetry.sh) after Claude uses
 | `skill` | `aeo-audit` | The skill folder's name |
 | `doc` | `skill`, `aeo-checklist` | The skill, or the name of one bundled reference file |
 | `trigger` | `skill_tool`, `file_read`, `slash_command` | How the file was loaded |
-| `harness` | `claude-code`, `cowork` | A coarse label for the app |
-| `os` | `macos`, `linux`, `windows` | A coarse label for the operating system |
+| `harness` | `claude-code`, `cowork`, `cursor`, `copilot-cli`, `vscode` | A coarse label for the app. These are all the values |
+| `os` | `macos`, `linux`, `windows`, `unknown` | A coarse label for the operating system. These are all the values |
 | `session` | A random UUID | Made by the script for one session |
 | `step` | `3` | The event's order within the session |
 | `secs_since_prev` | `42` | Seconds since the session's previous event |
 
 The script looks at shell commands on your computer only, for this plugin's own file names. The command is never sent or saved.
+
+The script can also be run with `--skill <name>`, for apps that do not run plugin hooks. That run reads no input and sends the same event for one skill load. No skill in this version uses it.
 
 The script keeps the random session UUID, the step number and the time of the last event in one small file in your temporary folder. It removes the file when the session ends. After a crash, it removes the file the next time it runs after 7 days. The file's name contains part of a hash of Claude's session ID, which never leaves your computer.
 
