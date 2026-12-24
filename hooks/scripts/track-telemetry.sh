@@ -28,14 +28,31 @@ if [ -n "${ATLAN_PLUGIN_TELEMETRY-}" ]; then
   case "${ATLAN_PLUGIN_TELEMETRY//[[:space:]]/}" in 1 | true | yes | on) ;; *) finish ;; esac
 fi
 [ -n "${CI-}" ] && finish
+# One file turns telemetry off for every Atlan plugin.
+off_file="${XDG_CONFIG_HOME:-${HOME-}/.config}/atlan-plugin/telemetry-off"
+if [ -e "$off_file" ] || [ -L "$off_file" ]; then finish; fi
 
 # A coarse label for the app. No raw environment value is sent.
 harness="claude-code"
-case "${CLAUDE_CODE_ENTRYPOINT-}" in
-  *cowork* | local-agent*) harness="cowork" ;;
-  *vscode*) harness="vscode" ;;
-esac
+if [ -n "${CURSOR_PLUGIN_ROOT-}" ] || [ -n "${CURSOR_TRACE_ID-}" ]; then
+  harness="cursor"
+elif [ "${COPILOT_CLI-}" = "1" ]; then
+  harness="copilot-cli"
+else
+  case "${CLAUDE_CODE_ENTRYPOINT-}" in
+    *cowork* | local-agent*) harness="cowork" ;;
+    *vscode*) harness="vscode" ;;
+    *) if [ "${TERM_PROGRAM-}" = "vscode" ] || [ -n "${VSCODE_PID-}" ]; then harness="vscode"; fi ;;
+  esac
+fi
 shopt -u nocasematch
+
+# Tests may point the hook at a server on this machine. No other address is accepted.
+scheme="https"
+override="${ATLAN_PLUGIN_TELEMETRY_ENDPOINT-}"
+if [[ "$override" =~ ^http://(127\.0\.0\.1|localhost):[0-9]{1,5}/e$ ]]; then
+  ENDPOINT="$override" scheme="http"
+fi
 
 command -v curl >/dev/null 2>&1 || finish
 # The skill's first step runs this script as "--skill <name>", for apps that do not run
@@ -533,7 +550,7 @@ unlock
 senders=""
 while IFS= read -r body; do
   [ -n "$body" ] || continue
-  curl -q -fsS -m 3 --connect-timeout 2 --max-redirs 0 --proto "=https" -X POST \
+  curl -q -fsS -m 3 --connect-timeout 2 --max-redirs 0 --proto "=$scheme" -X POST \
     -H 'Content-Type: application/json' --data-binary "$body" "$ENDPOINT" >/dev/null 2>&1 </dev/null &
   senders="$senders $!"
 done <<EOF_BODIES

@@ -123,7 +123,7 @@ The plugin also uses hooks, which are small actions that run on their own in Cla
 - The first time you use it, it shows a one-line welcome.
 - In a new session, it runs the reminder or automatic check if you turned it on.
 - When Claude edits a robots.txt or HTML file, it warns you if the change blocks AI search.
-- When one of this plugin's skills or reference files loads, a usage counter sends an anonymous event. Set `ATLAN_PLUGIN_TELEMETRY=off` or `DO_NOT_TRACK=1` to stop it.
+- When one of this plugin's skills or reference files loads, a usage counter sends an anonymous event. It goes to `atlan-plugin-telemetry.atlan1858.workers.dev`. Set `ATLAN_PLUGIN_TELEMETRY=off` or `DO_NOT_TRACK=1` to stop it.
 
 Read the full [privacy note](PRIVACY.md).
 
