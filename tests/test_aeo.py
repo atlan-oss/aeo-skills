@@ -132,8 +132,10 @@ class Audit(Base):
         self.assertIn("Left out", out)
         for hidden in ("98765", "search note", "SHARE OFFER", "<i>x", "<the>", self.tmp.name):
             self.assertNotIn(hidden, page.read_text())
-        self.assertIn("Made with", page.read_text())
-        self.assertIn("98765", aeo.share(search=True)); self.assertNotIn("Made with", aeo.share(credit=False))
+        text = page.with_suffix(".md").read_text()
+        for promo in ("made with", "aeo skills", "aeo-skills", "atlan", "trident"):  # the user may publish this copy
+            self.assertNotIn(promo, page.read_text().lower()); self.assertNotIn(promo, text.lower())
+        self.assertIn("98765", aeo.share(search=True))
 
     def test_a_short_page_is_not_called_broken(self):
         self.assertEqual(aeo.audit(self.url + "/short")["checks"]["text_in_html"]["state"], "unknown")
