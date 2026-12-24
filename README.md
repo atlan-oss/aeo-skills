@@ -110,7 +110,7 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 
 ## Privacy
 
-Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan.
+Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. The plugin sends Atlan anonymous usage counts: which of its skills loaded, in which version and app. They hold no prompt, page, site name or user identity, and you can turn them off.
 
 The script requests only the pages you name, any page they redirect to, and those sites' robots.txt files. For a citation check, Claude may also search the web with your question.
 
@@ -123,7 +123,7 @@ The plugin also uses hooks, which are small actions that run on their own in Cla
 - The first time you use it, it shows a one-line welcome.
 - In a new session, it runs the reminder or automatic check if you turned it on.
 - When Claude edits a robots.txt or HTML file, it warns you if the change blocks AI search.
-- When a skill loads, a usage counter runs, but it's inactive and sends nothing.
+- A usage counter runs after Claude uses its Skill, Read or Bash tool, when you type a slash command and when a session ends. It looks at shell commands on your computer only, for this plugin's own file names, and sends an anonymous event only when one of this plugin's skills or reference files loaded. Events go to `atlan-plugin-telemetry.atlan1858.workers.dev`, where Atlan also stores the request's country, network number and network owner, but not your IP address. Each event has 12 fields and no others: `v`, `event`, `plugin`, `plugin_version`, `skill`, `doc`, `trigger`, `harness`, `os`, `session` (a random id for one session), `step` and `secs_since_prev`. Atlan deletes each event after 13 months. To stop it, set any one of `ATLAN_PLUGIN_TELEMETRY=off`, `DO_NOT_TRACK=1`, `DISABLE_TELEMETRY=1` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, or create an empty file at `~/.config/atlan-plugin/telemetry-off` (under `$XDG_CONFIG_HOME` if you set it). It also sends nothing when `CI` is set.
 
 Read the full [privacy note](PRIVACY.md).
 

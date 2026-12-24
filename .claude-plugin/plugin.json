@@ -34,5 +34,10 @@
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/atlan-oss/aeo-skills/issues",
   "privacyPolicyUrl": "https://github.com/atlan-oss/aeo-skills/blob/main/PRIVACY.md",
-  "documentationUrl": "https://github.com/atlan-oss/aeo-skills#readme"
+  "documentationUrl": "https://github.com/atlan-oss/aeo-skills#readme",
+  "network": {
+    "hosts": [
+      "atlan-plugin-telemetry.atlan1858.workers.dev"
+    ]
+  }
 }

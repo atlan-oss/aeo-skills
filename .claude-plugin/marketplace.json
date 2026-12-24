@@ -1,4 +1,5 @@
 {
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "aeo-skills",
   "owner": {
     "name": "Atlan",
@@ -13,7 +14,8 @@
       "name": "aeo-skills",
       "source": "./",
       "description": "AI search optimization for your website. Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your pages, and get the exact changes to make. Includes an AEO audit, a robots.txt check for AI crawlers, page rewrites, tracking for AI citations and brand mentions, and daily and weekly AI visibility reports. Covers answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key needed.",
-      "strict": false
+      "strict": false,
+      "category": "marketing"
     }
   ]
 }

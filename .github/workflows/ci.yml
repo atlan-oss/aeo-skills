@@ -68,5 +68,10 @@ jobs:
               sys.exit(1)
           print("All manifests and skills are valid.")
           PY
+      - name: Run the Claude directory validator
+        run: |
+          npm install --global --ignore-scripts @anthropic-ai/claude-code@2.1.358
+          node "$(npm root --global)/@anthropic-ai/claude-code/install.cjs"
+          claude plugin validate . --strict --profile directory
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v
