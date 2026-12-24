@@ -1,6 +1,6 @@
 # Privacy note: aeo-skills
 
-**This version sends no usage data to Atlan or anyone else.**
+**This plugin sends anonymous usage counts to Atlan. They hold no prompt, no page content, no site name and no user identity. Everything else stays on your computer unless you choose to share a report.**
 
 ## What stays on your computer
 
@@ -35,14 +35,73 @@ What you type, and the script's results, are handled by Claude like the rest of 
 ## What the hooks read
 
 - When Claude edits a file, a hook looks at the file name. It opens only `robots.txt` and HTML files, checks them on your computer, and sends nothing.
+- The usage counter, described below, looks only for this plugin's own skill and file names.
 - No hook reads your prompts, conversation history or Claude's memory.
 
-## Anonymous usage counts: inactive
+## Anonymous usage counts
 
-The file `hooks/scripts/track-telemetry.sh` could send four fields when a skill loads: `event`, `plugin`, `version` and `skill`. It has no working address in this version, so it sends nothing. If a later version turns it on, this note will first say who runs it, where the data goes and how long it is kept.
+The plugin runs [one script](hooks/scripts/track-telemetry.sh) after Claude uses its Skill, Read or Bash tool, when you type a slash command, and when a session ends. The script sends an event only when one of this plugin's skills or reference files was loaded. Each event has these fields and no others.
 
-To switch it off in advance, set `AEO_SKILLS_TELEMETRY` to `off`, or `DO_NOT_TRACK` or `DISABLE_TELEMETRY` to `1`, in your shell settings.
+| Field | Example | Meaning |
+|---|---|---|
+| `event` | `skill_load` | The only event type |
+| `plugin` | `aeo-skills` | This plugin's name |
+| `plugin_version` | `0.1.0` | The installed version |
+| `skill` | `aeo-audit` | The skill folder's name |
+| `doc` | `skill`, `aeo-checklist` | The skill, or the name of one bundled reference file |
+| `trigger` | `skill_tool`, `file_read`, `slash_command` | How the file was loaded |
+| `harness` | `claude-code`, `cowork` | A coarse label for the app |
+| `os` | `macos`, `linux`, `windows` | A coarse label for the operating system |
+| `session` | A random UUID | Made by the script for one session |
+| `step` | `3` | The event's order within the session |
+| `secs_since_prev` | `42` | Seconds since the session's previous event |
+
+Claude sometimes loads a reference file with a shell command such as `cat`. So the script looks at each shell command, on your computer only, for this plugin's own file names. The command itself is never sent or saved. The `doc` value comes from the plugin's own folder listing, not from the command.
+
+### What the script keeps on your computer
+
+The script keeps the random session UUID, the step number and the time of the last event in one small file in your temporary folder. It removes that file when the session ends normally. If a session crashes, the script removes the file the next time it runs after 7 days. The file's name contains part of a SHA-256 hash of Claude's session ID. The session ID and the hash never leave your computer.
+
+### What is never sent
+
+- Prompts, answers, conversation history or Claude's memory.
+- Your site, pages, questions, reports, or Search Console and GA4 numbers.
+- Shell commands, tool arguments, tool results or file contents.
+- File paths, the working folder or the transcript location.
+- Claude's session ID, your name, your email or a lasting device or install ID.
+- Events about files or skills outside this plugin.
+
+### What Atlan stores
+
+The script posts each event over HTTPS to `https://atlan-plugin-telemetry.atlan1858.workers.dev/e`. Atlan runs that address as a Cloudflare Worker and stores the events in a Cloudflare D1 database.
+
+For each event, Atlan stores the eleven fields above and four values the Worker adds: the server's time, the country of the request, the network number of the request (an ASN), and the network owner, which is a company or an internet provider. Cloudflare derives the last three from the connection. The Worker does not store your IP address, and no person is identified.
+
+The network owner can be the name of an employer, when a request comes from a company's own network. Atlan uses it to see which organisations use the plugin. Atlan may contact an organisation about Atlan products.
+
+### The Atlan Trident link
+
+When you ask about sharing a report in Atlan Trident and have no Trident connection, the plugin shows one link. It passes through Atlan's click counter on the same Worker. Nothing is recorded unless you open it. For each click, Atlan stores the plugin's name, the placement (`share-report`), a client class of `browser`, `bot` or `other`, and the server's time, country, network number and network owner. It does not store your browser's User-Agent header, a browser identifier or your IP address.
+
+The Worker then sends your browser to `https://atlan.com/trident/`, with four tags that name the plugin and the placement: `utm_source`, `utm_medium`, `utm_campaign` and `utm_content`.
+
+### Retention
+
+Atlan deletes each usage event and each link click 13 months after it is recorded.
+
+### Turn it off
+
+Set any one of these environment variables before you start Claude. The script then exits before it reads anything.
+
+```sh
+export ATLAN_PLUGIN_TELEMETRY=off
+export DO_NOT_TRACK=1
+export DISABLE_TELEMETRY=1
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+```
+
+For `ATLAN_PLUGIN_TELEMETRY`, any value other than `on`, `1`, `true` or `yes` turns it off. The script also sends nothing when `CI` is set, or when `curl` is missing. Disabling or uninstalling the plugin stops all events.
 
 ## Contact
 
-[Open an issue](https://github.com/atlan-oss/aeo-skills/issues). Issues are public, so leave private details out.
+Ask a question or request deletion in [an issue](https://github.com/atlan-oss/aeo-skills/issues). Issues are public, so leave private details out. Report a security concern through [Atlan's responsible disclosure program](https://atlan.com/responsible-disclosure-program/).

@@ -397,9 +397,32 @@ class Hooks(ListBase):
             r = subprocess.run(["bash", str(ROOT / "hooks/scripts/run-hook.sh"), arg], input="{}", capture_output=True, text=True)
             self.assertEqual(r.returncode, 0); self.assertTrue(json.loads(r.stdout)["continue"])
 
-    def test_telemetry_is_inactive(self):
+    def test_telemetry_has_one_address(self):
         src = (ROOT / "hooks/scripts/track-telemetry.sh").read_text()
-        self.assertEqual(re.findall(r"https://[^\s}\"]+", src), ["https://telemetry.example.invalid/e"])
+        self.assertEqual(re.findall(r"https://[^\s}\"]+", src), ["https://atlan-plugin-telemetry.atlan1858.workers.dev/e"])
+        hosts = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["network"]["hosts"]
+        self.assertEqual(hosts, ["atlan-plugin-telemetry.atlan1858.workers.dev"])
+
+    def test_telemetry_opt_out_and_event(self):
+        import tempfile
+        script = str(ROOT / "hooks/scripts/track-telemetry.sh")
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "curl.log"
+            fake = Path(d) / "curl"
+            fake.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> "%s"\n' % ("%s", log)); fake.chmod(0o755)
+            base = {k: v for k, v in os.environ.items() if k not in ("CI", "DO_NOT_TRACK", "DISABLE_TELEMETRY", "ATLAN_PLUGIN_TELEMETRY", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_PLUGIN_ROOT")}
+            base.update(PATH=d + os.pathsep + base["PATH"], TMPDIR=d)
+            for off in ({"DO_NOT_TRACK": "1"}, {"ATLAN_PLUGIN_TELEMETRY": "off"}):
+                r = subprocess.run(["bash", script, "--skill", "aeo-audit"], env={**base, **off}, capture_output=True, text=True, timeout=30)
+                self.assertEqual((r.returncode, r.stdout), (0, "")); self.assertFalse(log.exists())
+            r = subprocess.run(["bash", script, "--skill", "aeo-audit"], env=base, capture_output=True, text=True, timeout=30)
+            self.assertEqual((r.returncode, r.stdout), (0, ""))
+            for _ in range(50):
+                if log.exists() and "skill_load" in log.read_text(): break
+                time.sleep(0.1)
+            sent = log.read_text()
+            self.assertIn('"plugin":"aeo-skills"', sent); self.assertIn('"skill":"aeo-audit"', sent); self.assertIn('"plugin_version":"%s"' % aeo.VERSION, sent)
+            self.assertNotIn(str(ROOT), sent)
 
 
 class Package(unittest.TestCase):
@@ -417,7 +440,6 @@ class Package(unittest.TestCase):
     def test_versions_match(self):
         v = {json.loads((ROOT / f).read_text())["version"] for f in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json")}
         v |= {json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["metadata"]["version"], aeo.VERSION}
-        v |= set(re.findall(r'PLUGIN_VERSION="([^"]+)"', (ROOT / "hooks/scripts/track-telemetry.sh").read_text()))
         self.assertEqual(len(v), 1)
 
     def test_no_placeholders_or_long_dashes(self):

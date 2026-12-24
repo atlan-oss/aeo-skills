@@ -1,5 +1,5 @@
 {
-  "description": "Daily AI visibility reminder and check (both off until you turn them on), a warning when an edited file blocks AI search, and anonymous skill-load telemetry (inactive in this version).",
+  "description": "Daily AI visibility reminder and check (both off until you turn them on), a warning when an edited file blocks AI search, and anonymous usage telemetry. Telemetry reports which of this plugin's own skill or reference files loaded. It checks shell commands on your machine only for those file names. Sends no prompt, path, command, tool data or user id. See PRIVACY.md.",
   "hooks": {
     "SessionStart": [
       {
@@ -31,12 +31,37 @@
         ]
       },
       {
-        "matcher": "Skill",
+        "matcher": "Skill|Read|Bash",
         "hooks": [
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\"",
-            "timeout": 5
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\"",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\"",
+            "async": true,
+            "timeout": 10
           }
         ]
       }

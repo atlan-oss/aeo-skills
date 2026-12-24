@@ -110,7 +110,7 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 
 ## Privacy
 
-Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. This version sends no usage data to Atlan.
+Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. The plugin sends Atlan anonymous usage counts: which of its skills loaded, in which version and app. They hold no prompt, page, site name or user identity, and you can turn them off.
 
 The script requests only the pages you name, any page they redirect to, and those sites' robots.txt files. For a citation check, Claude may also search the web with your question.
 
@@ -123,7 +123,7 @@ The plugin also uses hooks, which are small actions that run on their own in Cla
 - The first time you use it, it shows a one-line welcome.
 - In a new session, it runs the reminder or automatic check if you turned it on.
 - When Claude edits a robots.txt or HTML file, it warns you if the change blocks AI search.
-- When a skill loads, a usage counter runs, but it's inactive and sends nothing.
+- When one of this plugin's skills or reference files loads, a usage counter sends an anonymous event. Set `ATLAN_PLUGIN_TELEMETRY=off` or `DO_NOT_TRACK=1` to stop it.
 
 Read the full [privacy note](PRIVACY.md).
 
