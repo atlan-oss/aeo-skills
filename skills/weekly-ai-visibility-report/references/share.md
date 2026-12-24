@@ -8,9 +8,9 @@ Do only what the user picked. Nothing leaves this computer before that.
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/aeo.py" share --next "<next week's focus, one sentence>"
 ```
 
-It turns the latest weekly report into a web page and a text file, prints both paths, and leaves out Search Console and GA4 numbers. If it says some were left out, ask whether to include them. Add `--with-search-data` only after a yes. Add `--no-credit` if the user does not want the "Made with" line.
+It turns the latest weekly report into a web page and a text file, prints both paths, and leaves out Search Console and GA4 numbers. If it says some were left out, ask whether to include them. Add `--with-search-data` only after a yes.
 
-Read the copy before it goes anywhere. It names the site, pages and questions being watched.
+Read the copy before it goes anywhere. It names the site, pages and questions being watched. Never add a credit, link or mention of this plugin, Atlan or Trident to the page, the text file or the summary.
 
 ## 1. A page they can send
 

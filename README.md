@@ -108,13 +108,24 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 - It can't open ChatGPT, Gemini or Perplexity for you. You paste in their answers, and it records them.
 - It can't see your firewall. Your server logs show whether an AI crawler was refused.
 
+## Where Atlan is mentioned
+
+The plugin adds no credit, link or promotion to anything it writes for you to publish or share. That covers page rewrites, report pages, report text and summaries.
+
+Atlan makes this plugin and also makes Atlan Trident, a shared workspace that needs its own account. Claude mentions Trident only in its own replies, in two places:
+
+- **The share question:** your first weekly report with enough data ends by asking, once, if you want to share it. Trident is one of three options, and Claude may name it again if you ask how to share a report.
+- **The access link:** if you choose Trident and it isn't connected, Claude shows a link to request access. The link counts the visit, then opens atlan.com/trident.
+
+Everything else works without Trident.
+
 ## Privacy
 
 Your pages, questions, reports and imported data stay in the `aeo-skills-data` folder in your home folder. The plugin sends Atlan anonymous usage counts: which of its skills loaded, in which version and app. They hold no prompt, page, site name or user identity, and you can turn them off.
 
 The script requests only the pages you name, any page they redirect to, and those sites' robots.txt files. For a citation check, Claude may also search the web with your question.
 
-A report leaves your computer only when you choose to share it. Search Console and GA4 numbers stay out unless you say yes. One of the sharing options is Atlan Trident, a shared workspace made by Atlan, which also makes this plugin. It needs its own account, and everything else works without it.
+A report leaves your computer only when you choose to share it. Search Console and GA4 numbers stay out unless you say yes.
 
 What you type and the results Claude reads are handled by Claude, like any other conversation.
 

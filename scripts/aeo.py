@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib import error, parse, request
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 UA = f"aeo-skills/{VERSION} (+https://github.com/atlan-oss/aeo-skills)"
 MAX_BYTES, TIMEOUT, MAX_PAGES, MAX_QUESTIONS = 5_000_000, 12, 25, 50
 MIN_RATE = 5          # answers needed before a rate is worth reading
@@ -1021,7 +1021,7 @@ Want to share this with your team? I can:
 3. Write a short summary for Slack or email"""
 
 
-def share(next_step="", search=False, credit=True):
+def share(next_step="", search=False):
     """A copy of the latest weekly report made for other people. Search numbers stay out unless asked for."""
     need()
     files = sorted((home() / "reports").glob("weekly-*.json"))
@@ -1053,18 +1053,15 @@ def share(next_step="", search=False, credit=True):
         body.append("<section class=all><h2>Page checks passed</h2><table><tr>" + "".join(f"<th>{esc(c)}</th>" for c in head) + "</tr>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in x) + "</tr>" for x in rows) + "</table></section>")
     md += ["## How to read this", ""] + [f"- {n}" for n in notes]
     body.append("<section class='all small'><h2>How to read this</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul></section>")
-    link = "https://github.com/atlan-oss/aeo-skills"
-    foot = f"<footer>Made with <a href='{link}'>AEO Skills</a></footer>" if credit else ""
-    md += ["", f"Made with [AEO Skills]({link})"] if credit else []
     css = (":root{color-scheme:light dark;--b:light-dark(#fff,#0d1416);--t:light-dark(#14161a,#e9eeee);--m:light-dark(#566064,#a5b1b3);--l:light-dark(#d9dfdf,#29363a);--a:#0b5d63}"
            ":root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--b);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}"
-           "header{background:var(--a);color:#fff;padding:48px 0 40px}header>div,main,footer{max-width:960px;margin:0 auto;padding-inline:20px}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}h2{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0}"
+           "header{background:var(--a);color:#fff;padding:48px 0 40px}header>div,main{max-width:960px;margin:0 auto;padding-inline:20px}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}h2{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0}"
            ".tiles{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:32px}.tiles b{display:block;font-size:34px;line-height:1.15}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;padding-block:40px}"
            ".all,.next{grid-column:1/-1}.next{border-top:3px solid var(--a);padding-top:14px;font-size:18px}ul{margin:0;padding-left:20px}li{margin:5px 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--l)}"
-           "td+td,th+th{white-space:nowrap}.small,footer{color:var(--m);font-size:14px}footer{padding-block:0 40px}a{color:inherit}")
+           "td+td,th+th{white-space:nowrap}.small{color:var(--m);font-size:14px}a{color:inherit}")
     page = (f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)}</title>"
             f"<meta name='claude:search' content='A weekly report on whether AI search answers cite a website and name its brand, with page checks and past fixes.'><style>{css}</style></head>"
-            f"<body><header><div><h1>{esc(title)}</h1><p>Week ending {when}</p><div class=tiles>{tiles}</div></div></header><main>{''.join(body)}</main>{foot}</body></html>")
+            f"<body><header><div><h1>{esc(title)}</h1><p>Week ending {when}</p><div class=tiles>{tiles}</div></div></header><main>{''.join(body)}</main></body></html>")
     d = home() / "reports"
     write(d / f"share-{w['date']}.html", page)
     write(d / f"share-{w['date']}.md", "\n".join(md) + "\n")
@@ -1206,7 +1203,7 @@ def main(argv=None):
     cmd("daily", "run the daily report")
     cmd("show", "show today's daily report without checking again")
     cmd("weekly", "run the weekly report")
-    cmd("share", "make a copy of the weekly report for other people", ("--next", {"default": ""}), ("--with-search-data", {"action": "store_true"}), ("--no-credit", {"action": "store_true"}))
+    cmd("share", "make a copy of the weekly report for other people", ("--next", {"default": ""}), ("--with-search-data", {"action": "store_true"}))
     cmd("log-answer", "record one AI answer", ("--question", {"required": True}), ("--surface", {"required": True}),
         ("--answer-file", {"required": True}), ("--sources-file", {}))
     cmd("log-fix", "record a published fix", ("--page", {"required": True}), ("--check", {"required": True}), ("--question", {}), ("--note", {"default": ""}))
@@ -1250,7 +1247,7 @@ def main(argv=None):
     elif a.cmd == "weekly":
         print(weekly())
     elif a.cmd == "share":
-        print(share(a.next, a.with_search_data, not a.no_credit))
+        print(share(a.next, a.with_search_data))
     elif a.cmd == "status":
         s = need()
         keep = {k: s.get(k) for k in ("domain", "brand", "reminders", "auto_check", "pages", "questions", "last_daily", "last_weekly")}

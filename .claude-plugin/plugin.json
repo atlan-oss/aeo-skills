@@ -1,8 +1,8 @@
 {
   "name": "aeo-skills",
   "displayName": "AEO Skills: AI Search Optimization and Citations",
-  "version": "0.1.0",
-  "description": "AI search optimization for your website. Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your pages, and get the exact changes to make. Includes an AEO audit, a robots.txt check for AI crawlers, page rewrites, tracking for AI citations and brand mentions, and daily and weekly AI visibility reports. Covers answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key needed.",
+  "version": "0.1.1",
+  "description": "AI search optimization for your website. Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your pages, and get the exact changes to make. Includes an AEO audit, a robots.txt check for AI crawlers, page rewrites, tracking for AI citations and brand mentions, and daily and weekly AI visibility reports. Covers answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key needed. Adds no credit, link or promotion to your pages or reports. When Claude asks if you want to share a weekly report, it offers Atlan Trident, a workspace from the maker of this plugin, as one of three options.",
   "author": {
     "name": "Atlan",
     "url": "https://atlan.com"
