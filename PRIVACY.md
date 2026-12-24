@@ -57,7 +57,7 @@ The plugin runs [one script](hooks/scripts/track-telemetry.sh) after Claude uses
 | `os` | `macos`, `linux`, `windows`, `unknown` | A coarse label for the operating system. These are all the values |
 | `session` | A random UUID | Made by the script for one session |
 | `step` | `3` | The event's order within the session |
-| `secs_since_prev` | `42` | Seconds since the session's previous event |
+| `secs_since_prev` | `42`, `null` | Seconds since the session's previous event. `null` on the first event. Never more than 604800 (7 days) |
 
 The script looks at shell commands on your computer only, for this plugin's own file names. The command is never sent or saved.
 
@@ -90,7 +90,7 @@ export DISABLE_TELEMETRY=1
 export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 ```
 
-Or create an empty file at `~/.config/atlan-plugin/telemetry-off`, which turns it off for every Atlan plugin that supports the file. The script also sends nothing when `CI` is set. Uninstalling the plugin stops all events.
+Or create an empty file at `~/.config/atlan-plugin/telemetry-off` (under `$XDG_CONFIG_HOME` if you set it), which turns it off for every Atlan plugin that supports the file. The script also sends nothing when `CI` is set. Uninstalling the plugin stops all events.
 
 ## Contact
 
