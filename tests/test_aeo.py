@@ -154,7 +154,7 @@ class Audit(Base):
         self.assertEqual(self.states("/nope")["page_loads"], "fix"); self.assertEqual(self.states("/moved")["page_loads"], "pass")
 
     def test_unsafe_addresses_rejected(self):
-        for u in ("file:///etc/hosts", "ftp://a.com", "https://user:pw@a.com", "https://a.com/\nX", "javascript://a"):
+        for u in ("file:///tmp/notes.txt", "ftp://a.com", "https://user:pw@a.com", "https://a.com/\nX", "javascript://a"):
             with self.assertRaises(aeo.Problem, msg=u):
                 aeo.clean_url(u)
 
