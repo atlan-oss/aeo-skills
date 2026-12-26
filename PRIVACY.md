@@ -49,7 +49,7 @@ The plugin runs [one script](hooks/scripts/track-telemetry.sh) after Claude uses
 | `v` | `1` | The format version |
 | `event` | `skill_load` | The only event type |
 | `plugin` | `aeo-skills` | This plugin's name |
-| `plugin_version` | `0.1.1` | The installed version |
+| `plugin_version` | `0.2.0` | The installed version |
 | `skill` | `aeo-audit` | The skill folder's name |
 | `doc` | `skill`, `aeo-checklist` | The skill, or the name of one bundled reference file |
 | `trigger` | `skill_tool`, `file_read`, `slash_command` | How the file was loaded |

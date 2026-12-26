@@ -430,7 +430,7 @@ class Hooks(ListBase):
 class Package(unittest.TestCase):
     def test_skills(self):
         dirs = [d for d in (ROOT / "skills").iterdir() if d.is_dir()]
-        self.assertEqual(len(dirs), 7)
+        self.assertEqual(len(dirs), 6)
         for d in dirs:
             t = (d / "SKILL.md").read_text("utf-8"); fm = dict(x.split(": ", 1) for x in t.split("---")[1].strip().splitlines())
             self.assertEqual(fm["name"], d.name); self.assertIn("Use when", fm["description"]); self.assertLessEqual(len(fm["description"]), 500); self.assertLess(len(t.splitlines()), 120)

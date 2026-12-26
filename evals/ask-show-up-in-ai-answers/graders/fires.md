@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "get-cited-by-ai-search"
+input_match: "aeo-audit"
 ---
-The get-cited-by-ai-search skill fires.
+The aeo-audit skill fires.

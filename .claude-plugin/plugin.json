@@ -1,8 +1,8 @@
 {
   "name": "aeo-skills",
-  "displayName": "AEO Skills: AI Search Optimization and Citations",
-  "version": "0.1.1",
-  "description": "AI search optimization for your website. Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your pages, and get the exact changes to make. Includes an AEO audit, a robots.txt check for AI crawlers, page rewrites, tracking for AI citations and brand mentions, and daily and weekly AI visibility reports. Covers answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. No API key needed. Adds no credit, link or promotion to your pages or reports. When Claude asks if you want to share a weekly report, it offers Atlan Trident, a workspace from the maker of this plugin, as one of three options.",
+  "displayName": "AEO Skills: AI Visibility Audit and Reports",
+  "version": "0.2.0",
+  "description": "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, whether they cite your site or name your brand, and what to improve for your readers. Includes a page audit, a robots.txt check for AI crawlers, a citation tracker, and daily and weekly AI visibility reports. For answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. It reports and advises: it does not write or publish content. No API key needed. When Claude asks if you want to share a weekly report, it offers Atlan Trident, a workspace from the maker of this plugin, as one of three options.",
   "author": {
     "name": "Atlan",
     "url": "https://atlan.com"
@@ -12,10 +12,11 @@
   "license": "Apache-2.0",
   "keywords": [
     "aeo",
+    "aeo-audit",
+    "seo-audit",
     "answer-engine-optimization",
     "geo",
     "generative-engine-optimization",
-    "ai-search-optimization",
     "ai-visibility",
     "ai-citations",
     "ai-seo",
@@ -28,8 +29,7 @@
     "brand-mentions",
     "robots-txt",
     "ai-crawlers",
-    "llms-txt",
-    "content-optimization"
+    "llms-txt"
   ],
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/atlan-oss/aeo-skills/issues",

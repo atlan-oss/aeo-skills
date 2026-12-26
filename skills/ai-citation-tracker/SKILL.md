@@ -25,7 +25,7 @@ Workflow: `pick the questions` → `collect answers` → `log each one` → `rea
    ```
    Leave out `--sources-file` when the assistant showed no sources. Cited is then "not measured", not "no".
 6. **Open the cited pages** before you draw a conclusion. Titles reveal sources that only share a word with the question.
-7. **Report** cited and named as counts ("2 of 6"), then who was cited instead, then the one page to improve and why.
+7. **Report** cited and named as counts ("2 of 6"), then who was cited instead, then the one page of the user's own to audit next and why.
 
 ## Verify
 
