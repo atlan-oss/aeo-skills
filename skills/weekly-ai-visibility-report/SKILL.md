@@ -17,12 +17,12 @@ Workflow: `run the report` → `check there is enough data` → `say what moved`
 
 1. **Run it:** `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/aeo.py" weekly`. With no watchlist, go to `ai-visibility-setup`.
 2. **Check the counts first.** The script marks any rate with fewer than 5 answers as too few to judge. Keep that label.
-3. **Read cited and named separately.** Cited but not named: the page is useful but the brand is missing from its key sentences. Named but not cited: assistants know the brand from other places, so improve the page that should answer the question.
+3. **Read cited and named separately.** Cited but not named: the page was a source, but the answer did not name the brand. Named but not cited: the brand came from other places.
 4. **Read assistants separately.** They use different sources, and one total hides that.
-5. **Look at who is cited instead.** Open two or three of those pages. Say what they offer that the user's page does not. If most are videos, forums or review sites, a page rewrite alone may not win that question.
+5. **Look at who is cited instead.** Open two or three of those pages. Say what they offer readers that the user's page does not. If most are videos, forums or review sites, say so.
 6. **Review past fixes.** The script compares 28 days before and after, next to questions with no fix. Repeat its verdict, including "too early".
 7. **Read search and AI traffic,** if the report has it. Compare only periods the script compared. Google AI impressions show reach in AI Overviews and AI Mode, not citations in ChatGPT or Claude. For "Seen in search, less in Google AI", pick one article or product page, search its main question in Google, and say whether an AI answer appears and who it cites. Run `aeo-audit` on the page only if one does. Rules: `../ai-visibility-setup/references/search-data.md`.
-8. **Choose one focus for next week**: a question, a page and a change. If a fix has shown nothing after its review, rewrite the title and first paragraph next.
+8. **Suggest one focus for next week**: a question and the page to audit for it. If a change has shown nothing after its review, say so.
 9. **Link the HTML report.**
 10. **Share it when asked.** If the output ends with a share offer, put it last, in its own words. The script shows it once, so never add your own. When the user picks an option, or asks to share a report at any time, follow `references/share.md`.
 

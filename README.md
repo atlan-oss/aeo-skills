@@ -1,27 +1,25 @@
 ![AEO Skills icon: a speech bubble with a quotation mark](assets/icon-small.png)
 
-# AEO Skills: AI search optimization and citations
+# AEO Skills: AI visibility audit and reports
 
-**Find what may stop ChatGPT, Claude, Perplexity, Gemini or Google AI Overviews from citing your page, and get the exact changes to make.**
+**See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach, read and cite your own pages, and what to improve for your readers.**
 
-Answer engine optimization (AEO) means making a page easy for AI search to find, read and quote. You may also know it as generative engine optimization (GEO) or AI SEO.
+Answer engine optimization (AEO) means making a page easy for AI search to find and read. You may also know it as generative engine optimization (GEO) or AI SEO.
 
-AEO Skills is a Claude plugin with seven skills. It checks a page, rewrites its weakest part and tracks whether AI answers cite you. You can start with one public web page.
+AEO Skills is a Claude plugin with six skills. It audits your pages, tracks whether AI answers cite you and reports what changed. It advises, and you decide what to change. It doesn't write or publish content. You can start with one public web page.
 
-You don't need an API key or another account. Tracking and reports need Python 3.9 or later. Without it, you can still audit or rewrite a page: Claude reads the page itself and tells you what it couldn't check.
+You don't need an API key or another account. Tracking and reports need Python 3.9 or later. Without it, you can still audit a page: Claude reads the page itself and tells you what it couldn't check.
 
 ## What's inside
 
 Ask a question, and Claude usually picks the skill that fits. In Claude Code, you can also choose one yourself, for example `/aeo-skills:aeo-audit`.
 
-### Check and fix a page
+### Audit a page
 
-- **`aeo-audit`** checks one page and gives you the top three fixes.
+- **`aeo-audit`** checks one page and gives you the top three things to improve.
   Try: "Is this page AEO-ready?"
 - **`ai-crawler-check`** shows which AI crawlers your robots.txt allows or blocks.
   Try: "Are my pages visible to AI crawlers?"
-- **`get-cited-by-ai-search`** rewrites a page so AI search can quote it.
-  Try: "Rewrite this intro for AI Overviews."
 
 ### Track your progress
 
@@ -29,9 +27,9 @@ Ask a question, and Claude usually picks the skill that fits. In Claude Code, yo
   Try: "Watch these pages every day."
 - **`ai-citation-tracker`** records whether AI answers cite your site or name your brand.
   Try: "Are my pages getting cited in AI search?"
-- **`daily-ai-visibility-report`** shows what changed and gives you one fix for today.
+- **`daily-ai-visibility-report`** shows what changed and names one thing to improve today.
   Try: "Run my AI visibility report."
-- **`weekly-ai-visibility-report`** shows who gets cited and whether your fixes helped, and makes a version you can share.
+- **`weekly-ai-visibility-report`** shows who gets cited and how results compare before and after your changes, and makes a version you can share.
   Try: "Did my AEO changes work?"
 
 ## See an example
@@ -48,7 +46,7 @@ This is a shortened audit of a made-up page about heat pumps:
 > | Answer | Fix | The comparison section opens with "This is where most people get stuck" |
 > | Proof | Fix | A 30% savings figure has no source beside it |
 >
-> **Fix 1:** Open the comparison with "A heat pump moves heat into a home, while a gas boiler burns fuel to make it."
+> **Improve first:** Open the comparison section with the difference between a heat pump and a gas boiler. Readers now have to read a paragraph to find it.
 
 ## Install the plugin
 
@@ -95,7 +93,7 @@ Export a report, give Claude the file and say "Add this Search Console export to
 
 ## Know what it checks
 
-The script runs up to 20 checks on whether AI search can reach, index, read, quote and trust a page. Each one is labelled:
+The script runs up to 20 checks on whether AI search can reach, index and read a page, and whether the page answers its question and shows its proof. Each one is labelled:
 
 - **Official:** based on documentation from OpenAI, Anthropic, Perplexity or Google.
 - **Practice:** based on testing real pages. No AI company publishes these as ranking rules.
@@ -104,13 +102,14 @@ See the [AI crawler list and its sources](skills/ai-crawler-check/references/ai-
 
 ## Know the limits
 
+- It audits and reports. It doesn't write pages, publish anything or try to change what an AI assistant says.
 - It can't promise a citation. AI answers change from one run to the next.
 - It can't open ChatGPT, Gemini or Perplexity for you. You paste in their answers, and it records them.
 - It can't see your firewall. Your server logs show whether an AI crawler was refused.
 
 ## Where Atlan is mentioned
 
-The plugin adds no credit, link or promotion to anything it writes for you to publish or share. That covers page rewrites, report pages, report text and summaries.
+The plugin adds no credit, link or promotion to the reports you share. That covers report pages, report text and summaries.
 
 Atlan makes this plugin and also makes Atlan Trident, a shared workspace that needs its own account. Claude mentions Trident only in its own replies, in two places:
 

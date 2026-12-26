@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (26 December 2026)
+
+- AEO Skills now only audits, tracks and reports on your own pages. It no longer writes content
+- Removed the `get-cited-by-ai-search` skill, which rewrote pages so AI search would quote them
+- The audit and the daily report say what to improve and why. They no longer write replacement text
+- Removed the checklist's advice on publishing on other sites
+- The crawler check, citation tracker, setup and weekly report work as before. Your saved pages, questions and history are kept
+
 ## 0.1.1 (24 December 2026)
 
 - Shared weekly reports no longer end with a "Made with AEO Skills" credit and link. The plugin adds no promotion to content you publish or share
