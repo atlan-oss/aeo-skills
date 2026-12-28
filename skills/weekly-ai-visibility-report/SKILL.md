@@ -1,6 +1,6 @@
 ---
 name: weekly-ai-visibility-report
-description: Weekly AI visibility report on AI citations and brand mentions by assistant, competitor sites cited instead, and whether past fixes worked. Use when the user asks for a weekly AEO report, sharing a report with a team or client, AI share of voice, or "did my AEO changes work".
+description: Weekly report on AI citations and brand mentions, competitors cited instead, and whether past fixes worked. Use when the user asks for a weekly AEO report, AI share of voice, to share a report, or "did my AEO changes work".
 ---
 
 # Weekly AI visibility report

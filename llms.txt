@@ -1,0 +1,24 @@
+# AEO Skills
+
+> Audits whether AI search can reach, read and cite your own web pages, and reports what changed. By Atlan.
+
+## Install
+
+- Claude Code: `/plugin marketplace add atlan-oss/aeo-skills`, then `/plugin install aeo-skills@aeo-skills`
+- Claude app and Cowork: see the README
+
+## Skills
+
+- [aeo-audit](https://github.com/atlan-oss/aeo-skills/blob/main/skills/aeo-audit/SKILL.md): audits one page and names the top three things to improve
+- [ai-crawler-check](https://github.com/atlan-oss/aeo-skills/blob/main/skills/ai-crawler-check/SKILL.md): shows which AI crawlers robots.txt allows or blocks
+- [ai-visibility-setup](https://github.com/atlan-oss/aeo-skills/blob/main/skills/ai-visibility-setup/SKILL.md): saves the pages and questions to watch
+- [ai-citation-tracker](https://github.com/atlan-oss/aeo-skills/blob/main/skills/ai-citation-tracker/SKILL.md): records whether AI answers cite a site or name a brand
+- [daily-ai-visibility-report](https://github.com/atlan-oss/aeo-skills/blob/main/skills/daily-ai-visibility-report/SKILL.md): shows what changed and one thing to improve today
+- [weekly-ai-visibility-report](https://github.com/atlan-oss/aeo-skills/blob/main/skills/weekly-ai-visibility-report/SKILL.md): shows who gets cited and whether past changes worked
+
+## Docs
+
+- [README](https://github.com/atlan-oss/aeo-skills/blob/main/README.md): what it does, reads and sends
+- [Connectors](https://github.com/atlan-oss/aeo-skills/blob/main/CONNECTORS.md): which tools it uses and how to add access
+- [Privacy](https://github.com/atlan-oss/aeo-skills/blob/main/PRIVACY.md): every field a usage event has, and how to turn it off
+- [Changelog](https://github.com/atlan-oss/aeo-skills/blob/main/CHANGELOG.md): what changed in each version

@@ -1,6 +1,6 @@
 ---
 name: daily-ai-visibility-report
-description: Daily AI visibility report. Rechecks watched pages for blocked AI crawlers, noindex tags and weak answers, says what changed, and names one thing to improve today. Use when the user asks for their daily AEO report, AI search report, today's fix, "what changed", or the AI visibility report.
+description: Rechecks your watched pages for blocked AI crawlers, noindex tags and weak answers, says what changed and names one thing to improve. Use when the user asks for a daily AEO or AI visibility report, today's fix or "what changed".
 ---
 
 # Daily AI visibility report

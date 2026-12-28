@@ -1,6 +1,6 @@
 ---
 name: ai-citation-tracker
-description: Track whether AI answers cite your website or mention your brand, across ChatGPT, Claude, Perplexity, Gemini, Copilot and AI Overviews. Shows which competitors get cited instead. Use when the user asks "are my pages getting cited in AI search", "does ChatGPT mention my brand", "who does AI recommend", or wants AI citation tracking, share of voice or prompt tracking.
+description: Tracks whether ChatGPT, Claude, Perplexity, Gemini and AI Overviews cite your site or name your brand, and who they cite instead. Use when the user asks "are my pages cited in AI search" or "does ChatGPT mention my brand".
 ---
 
 # AI citation tracker
