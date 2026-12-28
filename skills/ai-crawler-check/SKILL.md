@@ -1,6 +1,6 @@
 ---
 name: ai-crawler-check
-description: Check whether AI crawlers can see your pages. Tests robots.txt for OAI-SearchBot, GPTBot, ClaudeBot, Claude-SearchBot, PerplexityBot and Googlebot, and writes the exact lines to change. Use when the user asks "are my pages visible to AI crawlers or agents", if ChatGPT, Claude or Perplexity can crawl their site, how to allow or block AI bots, or about llms.txt.
+description: Checks which AI crawlers, such as GPTBot, ClaudeBot and PerplexityBot, your robots.txt allows, and gives the lines to change. Use when the user asks if AI can see or crawl their pages, how to allow or block AI bots, or about llms.txt.
 ---
 
 # AI crawler check

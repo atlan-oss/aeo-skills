@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (28 December 2026)
+
+- Shorter skill descriptions, so your assistant picks the right skill with less to read
+- New CONNECTORS.md lists every tool the plugin can use, and which are optional
+- Added a shared `plugin.json`, `llms.txt` and `NOTICE`. What the skills do has not changed
+
 ## 0.2.0 (26 December 2026)
 
 - AEO Skills now only audits, tracks and reports on your own pages. It no longer writes content

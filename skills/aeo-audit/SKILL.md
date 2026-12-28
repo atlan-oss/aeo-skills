@@ -1,6 +1,6 @@
 ---
 name: aeo-audit
-description: AEO audit for one page of the user's own website. Checks whether AI search can reach and read it, whether it answers its question and backs its claims, and lists the top 3 things to improve. Use when the user asks for an AEO or GEO audit, answer engine optimization, generative engine optimization or AI SEO, or asks "is this page AEO-ready", "how do I fix AEO for my page", "how do I show up in AI answers" or "why doesn't AI cite my page".
+description: Audits one page of your own site: can AI search reach and read it, does it answer its question, and what to improve. Use when the user asks for an AEO, GEO or AI SEO audit, "how do I show up in AI answers" or "why doesn't AI cite my page".
 ---
 
 # AEO audit

@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-setup
-description: Set up daily AI visibility monitoring for your website. Saves a watchlist of pages and questions, adds Google Search Console or GA4 data if you have it, and turns on reminders or a schedule. Use when the user wants to monitor AI search, add search data, schedule an AEO report, or edit the watchlist.
+description: Sets up AI visibility tracking: a watchlist of pages and questions, optional Search Console or GA4 data, reminders and a schedule. Use when the user wants to monitor AI search, add search data, schedule an AEO report or edit the watchlist.
 ---
 
 # AI visibility setup
