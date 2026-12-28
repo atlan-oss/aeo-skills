@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib import error, parse, request
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 UA = f"aeo-skills/{VERSION} (+https://github.com/atlan-oss/aeo-skills)"
 MAX_BYTES, TIMEOUT, MAX_PAGES, MAX_QUESTIONS = 5_000_000, 12, 25, 50
 MIN_RATE = 5          # answers needed before a rate is worth reading
@@ -56,9 +56,9 @@ CHECKS = {
     "opening_short": ("Answer", 9, "practice", "The first sentence is longer than 30 words", "Answer in one short sentence, then add detail."),
     "unsourced_numbers": ("Proof", 10, "practice", "A percentage appears with no link or named source beside it", "Link the original source in the same paragraph, or cut the number."),
     "external_sources": ("Proof", 11, "practice", "Fewer than 3 outside sites are linked as sources", "Link the original source next to each important claim."),
-    "sections_stand_alone": ("Answer", 12, "practice", "A section opens by pointing back to earlier text", "Name the subject again so the section makes sense when quoted alone."),
+    "sections_stand_alone": ("Answer", 12, "practice", "A section opens by pointing back to earlier text", "Name the subject again so the section makes sense when read alone."),
     "question_headings": ("Answer", 13, "practice", "No H2 is written as a question a reader would ask", "Turn the most important H2s into the reader's next questions."),
-    "table_or_list": ("Answer", 14, "practice", "There is no table or list to quote", "Put comparisons in a table and steps in a numbered list."),
+    "table_or_list": ("Answer", 14, "practice", "There is no table or list to scan", "Put comparisons in a table and steps in a numbered list."),
     "one_h1": ("Answer", 15, "practice", "The page does not have exactly one H1", "Use one H1 that states the topic."),
     "title_year_current": ("Proof", 16, "practice", "The title names a past year", "Update the content first, then the year. Do not change only the year."),
     "date_shown": ("Proof", 17, "practice", "No publish or update date was found", "Show an honest updated date, and change it only when the content changes."),

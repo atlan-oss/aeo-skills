@@ -1,6 +1,6 @@
 ---
 name: daily-ai-visibility-report
-description: Daily AI visibility report. Rechecks watched pages for blocked AI crawlers, noindex tags and weak answers, says what changed, and gives one fix for today. Use when the user asks for their daily AEO report, AI search report, today's fix, "what changed", or the AI visibility report.
+description: Daily AI visibility report. Rechecks watched pages for blocked AI crawlers, noindex tags and weak answers, says what changed, and names one thing to improve today. Use when the user asks for their daily AEO report, AI search report, today's fix, "what changed", or the AI visibility report.
 ---
 
 # Daily AI visibility report
@@ -20,7 +20,7 @@ Workflow: `run the report` → `lead with what changed` → `do today's fix` →
 1. **Refresh search data only if it is in use.** When `aeo.py status` shows `search_data` more than 7 days old and a read-only Search Console or GA4 tool is available here, follow `../ai-visibility-setup/references/search-data.md`. Otherwise skip this and do not ask.
 2. **Run it:** `aeo.py daily`. If it says there is no watchlist, go to `ai-visibility-setup`. To show a report that already ran today: `aeo.py show`.
 3. **Lead with the headline**, then anything newly broken. If a page could not be read, call it not checked. Do not call it broken.
-4. **Prepare today's fix.** Open the page and write the actual change: the robots.txt lines, the new first sentence, the source to link. Use `get-cited-by-ai-search` for a rewrite. Leave a finished change, not advice.
+4. **Explain today's fix.** Open the page, quote the line or tag with the problem, and say what to change and why. For a technical block, give the exact robots.txt lines or tag. For the text, describe the change and leave the writing to the user.
 5. **Ask today's questions.** Use `ai-citation-tracker` for up to 3 questions the report lists. In a scheduled run, collect only Claude's answer and list the rest for the user.
 6. **Log what is done.**
    - Published: `aeo.py log-fix --page "<url>" --check <check id>`. It comes back for review after 28 days.
@@ -35,7 +35,7 @@ Under 150 words before the fix:
 
 - **Headline:** one sentence
 - **Changed:** new problems, then repairs, then edits
-- **Today's fix:** the page, the evidence, the finished change
+- **Today's fix:** the page, the evidence, what to change
 - **Questions:** results so far, as counts
 
 ## Verify
@@ -48,7 +48,7 @@ Under 150 words before the fix:
 ## Do not
 
 - Pad a quiet day with extra findings
-- Publish, commit or edit a site without the user's yes
+- Write page content for the user, or publish, commit or edit a site
 - Read "passed" as a ranking score
 - Guess traffic for a page marked "not in file"
 - Say a fix caused a citation. The weekly report compares before and after
@@ -61,4 +61,4 @@ Under 150 words before the fix:
 
 **Before:** "Nothing changed, but here are some ideas to improve your AEO..."
 
-**After:** "No checks changed since Monday. Today's fix: `/guide` opens with 'When it comes to heating your home'. Replacement: 'A heat pump heats a home by moving warmth in from outside.'"
+**After:** "No checks changed since Monday. Today's fix: `/guide` opens with 'When it comes to heating your home', so readers wait for the answer. Start with your definition of a heat pump, which is now in the third sentence."

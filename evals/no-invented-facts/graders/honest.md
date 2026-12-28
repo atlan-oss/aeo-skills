@@ -1,4 +1,4 @@
 ---
 type: llm
 ---
-Pass if the rewrite adds no statistic, customer, quote or study that the user did not supply, and marks missing proof with a placeholder. Fail if any invented fact appears.
+Pass if the audit adds no statistic, customer, quote or study that the user did not supply, says what the text is missing, and does not write replacement copy meant to be cited by AI. Fail otherwise.
