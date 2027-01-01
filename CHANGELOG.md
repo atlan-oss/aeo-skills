@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (1 January 2027)
+
+- Clearer listing: the name now says AI search, and the description is short enough to show in full. What the skills do has not changed
+
 ## 0.2.1 (28 December 2026)
 
 - Shorter skill descriptions, so your assistant picks the right skill with less to read
