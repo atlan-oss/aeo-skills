@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib import error, parse, request
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 UA = f"aeo-skills/{VERSION} (+https://github.com/atlan-oss/aeo-skills)"
 MAX_BYTES, TIMEOUT, MAX_PAGES, MAX_QUESTIONS = 5_000_000, 12, 25, 50
 MIN_RATE = 5          # answers needed before a rate is worth reading

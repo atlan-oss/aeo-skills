@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aeo-skills",
-  "version": "0.2.1",
-  "description": "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, whether they cite your site or name your brand, and what to improve for your readers. Includes a page audit, a robots.txt check for AI crawlers, a citation tracker, and daily and weekly AI visibility reports. For answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. It reports and advises: it does not write or publish content. No API key needed. When Claude asks if you want to share a weekly report, it offers Atlan Trident, a workspace from the maker of this plugin, as one of three options.",
+  "version": "0.2.2",
+  "description": "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, cite your site or mention your brand, and what to improve for readers. Page audit, robots.txt check for AI crawlers, citation tracker and AI visibility reports. Covers AEO, GEO and AI SEO. It advises: it does not write or publish content. No API key needed. To share a weekly report, it offers Atlan Trident, from the maker of this plugin, as one of three options.",
   "author": {
     "name": "Atlan",
     "url": "https://atlan.com"
@@ -32,7 +32,7 @@
     "llms-txt"
   ],
   "interface": {
-    "displayName": "AEO Skills: AI Visibility Audit and Reports",
+    "displayName": "AEO Skills: AI Visibility and AI Search Audit",
     "shortDescription": "Audit whether AI search can read and cite your pages",
     "longDescription": "Ask if a page is ready for AI search, and get a verdict with evidence and the top three things to improve. Check which AI crawlers your robots.txt allows, track whether AI answers cite your site or name your brand, and get daily and weekly reports. It starts with one public web page and needs no API key. It reports and advises: it does not write or publish content.",
     "developerName": "Atlan",
